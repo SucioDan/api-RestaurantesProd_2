@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Restaurantes</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <h1> Restaurantes </h1>
+        <nav>
+            <a href="/">Ver Lista</a>
+            <a href="/form">Agregar Nuevo</a>
+        </nav>
+    </header>
+    
+    <main class="container">
+        <!-- Aquí se inyectará el contenido de las otras páginas -->
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

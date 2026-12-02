@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="form-container">
+    <!-- Aquí es donde se muestra la imagen usando la URL de la base de datos -->
+    {% if restaurant.photoUrl %}
+        <img src="{{ restaurant.photoUrl }}" alt="Foto de {{ restaurant.name }}" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+    {% else %}
+        <img src="https://via.placeholder.com/600x300?text=Sin+Imagen" alt="Sin foto" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+    {% endif %}
+    
+    <h2>{{ restaurant.name }}</h2>
+    <p><strong>Categoría:</strong> {{ restaurant.category }}</p>
+    <p><strong>Ciudad:</strong> {{ restaurant.city }}</p>
+    <p class="price"><strong>Precio:</strong> {% for i in range(restaurant.price) %}${% endfor %}</p>
+    
+    <!-- NUEVO: Mostrar Calificación -->
+    <p style="font-size: 1.2em; color: #ffc107; font-weight: bold; margin-bottom: 20px;">
+        ⭐ {{ restaurant.rating }} <span style="color: #666; font-size: 0.8em; font-weight: normal;">/ 5.0</span>
+    </p>
+    
+    <!-- Botones de acción -->
+    <div class="detail-actions" style="display: flex; gap: 10px; margin-top: 20px;">
+        <a href="/" class="btn-submit btn-secondary">Volver</a>
+        
+        <a href="/restaurants/{{ restaurant.id }}/edit" class="btn-submit btn-warning">Editar</a>
+        
+        <form action="/restaurants/{{ restaurant.id }}/delete" method="POST" class="delete-form" style="margin: 0; width: 100%;">
+            <button type="submit" class="btn-submit btn-danger">Eliminar</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
